@@ -1,0 +1,8 @@
+-- CreateTable
+CREATE TABLE "Ulasan" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "menuId" INTEGER NOT NULL,
+    "rating" INTEGER NOT NULL,
+    "komentar" TEXT,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

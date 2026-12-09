@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Pesanan {
+  id            Int      @id @default(autoincrement())
+  namaPelanggan String
+  menuId        Int
+  jumlah        Int
+  catatan       String?
+  status        String   @default("diproses") // diproses | diantar | selesai | dibatalkan
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
