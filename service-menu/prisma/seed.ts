@@ -1,23 +1,9 @@
 import { PrismaClient } from '@prisma/client';
-import * as bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const users = [
-    { username: 'admin', password: 'admin123', role: 'admin' },
-    { username: 'pelanggan', password: 'pelanggan123', role: 'pelanggan' },
-  ];
-  for (const u of users) {
-    await prisma.user.upsert({
-      where: { username: u.username },
-      update: {},
-      create: { ...u, password: await bcrypt.hash(u.password, 10) },
-    });
-  }
-
-  const count = await prisma.menu.count();
-  if (count === 0) {
+  if ((await prisma.menu.count()) === 0) {
     await prisma.menu.createMany({
       data: [
         { nama: 'Ayam Taliwang', harga: 35000, kategori: 'makanan', deskripsi: 'Ayam bakar pedas khas Lombok' },

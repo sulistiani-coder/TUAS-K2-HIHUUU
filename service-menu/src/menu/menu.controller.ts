@@ -1,16 +1,12 @@
 import {
-  Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Query, UseGuards, Version,
+  Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Query, Version,
 } from '@nestjs/common';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { Roles } from '../auth/roles.decorator';
-import { RolesGuard } from '../auth/roles.guard';
 import { CreateMenuDto } from './dto/create-menu.dto';
 import { UpdateMenuDto } from './dto/update-menu.dto';
 import { MenuService } from './menu.service';
 
-// Semua endpoint wajib login. Tulis (POST/PUT/DELETE) hanya role "admin".
+// Autentikasi dan role diperiksa di API Gateway, bukan di service ini.
 @Controller('menu')
-@UseGuards(JwtAuthGuard, RolesGuard)
 export class MenuController {
   constructor(private menu: MenuService) {}
 
@@ -44,21 +40,18 @@ export class MenuController {
 
   @Version(['1', '2'])
   @Post()
-  @Roles('admin')
   create(@Body() dto: CreateMenuDto) {
     return this.menu.create(dto);
   }
 
   @Version(['1', '2'])
   @Put(':id')
-  @Roles('admin')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateMenuDto) {
     return this.menu.update(id, dto);
   }
 
   @Version(['1', '2'])
   @Delete(':id')
-  @Roles('admin')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.menu.remove(id);
   }
