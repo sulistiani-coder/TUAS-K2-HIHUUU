@@ -76,7 +76,7 @@ PESANAN_URL=http://localhost:3002
 ULASAN_URL=http://localhost:3003
 ```
 
-> **Penting:** `JWT_SECRET` harus **sama persis** di `service-auth` dan `gateway`. Jika berbeda, semua token akan ditolak.
+> **Penting:** `JWT_SECRET` harus **sama persis** di `service-auth` dan `gateway`. Jika berbeda, semua token akan ditolak. Nilai asli disimpan di `.env` (tidak ikut ke Git); `.env.example` hanya contoh.
 
 Urutan menyalakan: semua service dulu, gateway terakhir. Jika ada service yang belum jalan, gateway membalas `502` untuk route service tersebut.
 
@@ -150,13 +150,13 @@ query { menuLengkap(id: 1) { nama rataRataRating jumlahUlasan ulasan { rating ko
 ## Struktur Repositori
 
 ```
-kulinerku/
+TUAS-K2-HIHUUU/
   gateway/          proxy, guard JWT dan role, GraphQL, komposisi
   service-auth/     register, login, refresh, logout
   service-menu/     CRUD menu
   service-pesanan/  CRUD pesanan dan status
   service-ulasan/   CRUD ulasan dan rating
-  docs/             dokumen analisis dan perancangan
+  docs/             dokumen analisis dan perancangan (PDF)
   README.md
 ```
 
